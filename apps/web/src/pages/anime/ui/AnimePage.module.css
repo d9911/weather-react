@@ -1,0 +1,2 @@
+.page { display: grid; gap: 1.75rem; }
+.header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem; }

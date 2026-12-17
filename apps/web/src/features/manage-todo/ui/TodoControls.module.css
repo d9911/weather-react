@@ -1,0 +1,29 @@
+.check {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--glass-border-hover);
+  background: transparent;
+  color: var(--accent-ink);
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, transform 0.18s var(--ease-spring);
+}
+.check[aria-checked='true'] { background: var(--accent); border-color: transparent; }
+.check:active { transform: scale(0.9); }
+.delete {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.2s, color 0.2s, background 0.2s;
+}
+.delete:hover, .delete:focus-visible { opacity: 1; color: var(--text-primary); background: rgb(255 255 255 / 0.08); }

@@ -1,0 +1,28 @@
+.page { display: grid; gap: var(--gap); }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+.grid {
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  grid-template-areas:
+    'hero details'
+    'hourly hourly'
+    'daily daily';
+}
+.hero { grid-area: hero; }
+.details { grid-area: details; }
+.hourly { grid-area: hourly; min-width: 0; }
+.daily { grid-area: daily; }
+
+@media (min-width: 1100px) {
+  .grid {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      'hero hero details'
+      'hourly hourly hourly'
+      'daily daily daily';
+  }
+}
+@media (max-width: 900px) {
+  .grid { grid-template-columns: 1fr; grid-template-areas: 'hero' 'details' 'hourly' 'daily'; }
+}
