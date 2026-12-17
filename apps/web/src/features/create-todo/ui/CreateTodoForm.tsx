@@ -1,8 +1,10 @@
 import { useState, type FormEvent } from 'react';
+
 import { useCreateTodo } from '@/entities/todo';
 import { useT } from '@/shared/i18n';
 import { Button } from '@/shared/ui';
-import s from './CreateTodoForm.module.css';
+
+import s from './CreateTodoForm.module.scss';
 
 /** Same limit as the database CHECK constraint. */
 const TITLE_MAX_LENGTH = 200;
@@ -31,7 +33,7 @@ export function CreateTodoForm() {
         aria-label={t('todos.placeholder')}
         maxLength={TITLE_MAX_LENGTH}
       />
-      <Button type="submit" variant="primary" icon="plus" disabled={!title.trim()}>
+      <Button type='submit' variant='primary' icon='plus' disabled={!title.trim()}>
         {t('todos.add')}
       </Button>
     </form>

@@ -8,6 +8,7 @@ export const es: Dictionary = {
   'pref.language': 'Idioma',
   'pref.units': 'Unidades',
   'pref.theme': 'Cambiar tema',
+  'pref.install': 'Instalar la aplicación',
 
   'search.label': 'Buscar una ciudad',
   'search.placeholder': 'Buscar ciudad…',
@@ -20,6 +21,9 @@ export const es: Dictionary = {
   'weather.feelsLike': 'Sensación {v}',
   'weather.highLow': 'Máx {hi}  Mín {lo}',
   'weather.humidity': 'Humedad',
+  'weather.precipChance': 'Probabilidad de precipitación',
+  'weather.min': 'Mínima',
+  'weather.max': 'Máxima',
   'weather.wind': 'Viento',
   'weather.pressure': 'Presión',
   'weather.uv': 'Índice UV',
@@ -59,6 +63,8 @@ export const es: Dictionary = {
   'cond.thunderHail': 'Tormenta con granizo',
 
   'common.retry': 'Reintentar',
+
+  'common.newTab': 'se abre en una pestaña nueva',
   'common.error': 'Algo salió mal',
   'common.loadMore': 'Cargar más',
 
@@ -73,13 +79,13 @@ export const es: Dictionary = {
   'todos.empty': 'Aún no hay nada',
   'todos.dbDown': 'La base de datos no está disponible. Iníciala con make db y vuelve a intentarlo.',
   'todos.delete': 'Eliminar',
-  'todos.toggle': 'Marcar como hecha',
 
   'anime.title': 'Anime',
   'anime.subtitle': 'Tendencias ahora mismo, desde AniList',
   'anime.search': 'Buscar anime…',
   'anime.episodes': '{n} ep.',
   'anime.noResults': 'No se encontró anime',
+  'anime.score': 'Puntuación',
 
   'notFound.title': 'Esta página se fue con el viento',
   'notFound.back': 'Volver al tiempo',

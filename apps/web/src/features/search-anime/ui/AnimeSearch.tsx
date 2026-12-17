@@ -1,19 +1,18 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router';
+
 import { useT } from '@/shared/i18n';
 import { useDebouncedValue } from '@/shared/lib';
-import { Icon } from '@/shared/ui';
-import s from './AnimeSearch.module.css';
+import { SearchInput } from '@/shared/ui';
 
 const SEARCH_DEBOUNCE_MS = 400;
 
-/** Keeps the query in the URL (?q=), so a search can be shared as a link. */
 export function useAnimeQuery() {
   const [params] = useSearchParams();
   return params.get('q') ?? '';
 }
 
-export function AnimeSearch() {
+export function AnimeSearch({ className }: { className?: string }) {
   const t = useT();
   const [params, setParams] = useSearchParams();
   const [value, setValue] = useState(params.get('q') ?? '');
@@ -24,16 +23,13 @@ export function AnimeSearch() {
   }, [debounced, setParams]);
 
   return (
-    <label className={s.root}>
-      <Icon name="search" className={s.icon} />
-      <input
-        type="search"
-        className={s.input}
-        value={value}
-        onChange={(e) => setValue(e.target.value)}
-        placeholder={t('anime.search')}
-        aria-label={t('anime.search')}
-      />
-    </label>
+    <SearchInput
+      rootClassName={className}
+      type='search'
+      value={value}
+      onChange={(e) => setValue(e.target.value)}
+      placeholder={t('anime.search')}
+      aria-label={t('anime.search')}
+    />
   );
 }

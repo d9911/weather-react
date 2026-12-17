@@ -1,8 +1,9 @@
-import type { ReactNode } from 'react';
-import type { Todo } from '../model';
-import s from './TodoRow.module.css';
+import s from './TodoRow.module.scss';
 
-/** Pure row; interactive parts come from features through the slots. */
+import type { ReactNode } from 'react';
+
+import type { Todo } from '../model';
+
 export function TodoRow({ todo, toggle, actions }: { todo: Todo; toggle: ReactNode; actions: ReactNode }) {
   return (
     <li className={s.row} data-done={todo.done}>

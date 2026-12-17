@@ -6,6 +6,7 @@ export const en = {
   'pref.language': 'Language',
   'pref.units': 'Units',
   'pref.theme': 'Switch theme',
+  'pref.install': 'Install app',
 
   'search.label': 'Search for a city',
   'search.placeholder': 'Search a city…',
@@ -18,6 +19,9 @@ export const en = {
   'weather.feelsLike': 'Feels like {v}',
   'weather.highLow': 'H {hi}  L {lo}',
   'weather.humidity': 'Humidity',
+  'weather.precipChance': 'Chance of precipitation',
+  'weather.min': 'Low',
+  'weather.max': 'High',
   'weather.wind': 'Wind',
   'weather.pressure': 'Pressure',
   'weather.uv': 'UV index',
@@ -57,6 +61,8 @@ export const en = {
   'cond.thunderHail': 'Thunderstorm with hail',
 
   'common.retry': 'Try again',
+
+  'common.newTab': 'opens in a new tab',
   'common.error': 'Something went wrong',
   'common.loadMore': 'Load more',
 
@@ -71,13 +77,13 @@ export const en = {
   'todos.empty': 'Nothing here yet',
   'todos.dbDown': 'The database is offline. Start it with make db, then try again.',
   'todos.delete': 'Delete',
-  'todos.toggle': 'Mark as done',
 
   'anime.title': 'Anime',
   'anime.subtitle': 'Trending right now, from AniList',
   'anime.search': 'Search anime…',
   'anime.episodes': '{n} ep',
   'anime.noResults': 'No anime found',
+  'anime.score': 'Score',
 
   'notFound.title': 'This page drifted away',
   'notFound.back': 'Back to the weather',

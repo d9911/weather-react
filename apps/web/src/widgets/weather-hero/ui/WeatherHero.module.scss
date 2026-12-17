@@ -1,0 +1,110 @@
+@use '@/shared/ui/styles/mixins' as *;
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  height: 100%;
+  min-height: 22rem;
+  overflow: hidden;
+
+  @include below(md) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.info {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 0.2rem;
+
+  p {
+    margin: 0;
+  }
+}
+
+.place {
+  margin: 0;
+  font: inherit;
+  letter-spacing: normal;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.6rem;
+  color: var(--text-secondary);
+
+  strong {
+    color: var(--text-primary);
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    letter-spacing: -0.01em;
+  }
+}
+
+.date {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+
+  &::first-letter {
+    text-transform: uppercase;
+  }
+}
+
+.info .temp {
+  margin-top: 0.6rem;
+  background: linear-gradient(180deg, var(--text-primary) 30%, color-mix(in srgb, var(--text-primary) 45%, transparent));
+  background-clip: text;
+  color: transparent;
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 13vw, 9rem);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+
+  span {
+    margin-left: 0.15em;
+    font-size: 0.28em;
+    letter-spacing: 0;
+    vertical-align: top;
+    -webkit-text-fill-color: var(--text-secondary);
+  }
+}
+
+.condition {
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.sub {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  color: var(--text-secondary);
+}
+
+.scene {
+  position: relative;
+  height: 100%;
+  min-height: 18rem;
+  margin: -1.5rem -1.5rem -1.5rem 0;
+
+  canvas {
+    position: absolute !important;
+    inset: 0;
+  }
+
+  @include below(md) {
+    order: -1;
+    min-height: 14rem;
+    margin: -1rem -1rem 0;
+  }
+}
+
+.iconFallback {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: var(--text-primary);
+  opacity: 0.85;
+}

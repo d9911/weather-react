@@ -1,5 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+
 import { http } from '@/shared/api';
+
 import type { Todo } from '../model';
 
 const KEY = ['todos'];
@@ -11,8 +13,7 @@ function useTodoMutation<V>(fn: (vars: V) => Promise<unknown>) {
   return useMutation({ mutationFn: fn, onSettled: () => qc.invalidateQueries({ queryKey: KEY }) });
 }
 
-export const useCreateTodo = () =>
-  useTodoMutation((title: string) => http<Todo>('/todos', { method: 'POST', body: JSON.stringify({ title }) }));
+export const useCreateTodo = () => useTodoMutation((title: string) => http<Todo>('/todos', { method: 'POST', body: JSON.stringify({ title }) }));
 
 export const useUpdateTodo = () =>
   useTodoMutation(({ id, ...patch }: Pick<Todo, 'id'> & Partial<Pick<Todo, 'title' | 'done'>>) =>

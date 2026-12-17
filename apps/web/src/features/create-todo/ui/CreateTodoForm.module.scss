@@ -1,0 +1,14 @@
+@use '@/shared/ui/styles/mixins' as *;
+
+.form {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.input {
+  @include glass-field;
+
+  flex: 1;
+  min-width: 0;
+  padding: 0 1.2rem;
+}

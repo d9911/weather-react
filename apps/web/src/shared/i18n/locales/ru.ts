@@ -8,6 +8,7 @@ export const ru: Dictionary = {
   'pref.language': 'Язык',
   'pref.units': 'Единицы',
   'pref.theme': 'Сменить тему',
+  'pref.install': 'Установить приложение',
 
   'search.label': 'Поиск города',
   'search.placeholder': 'Найти город…',
@@ -20,6 +21,9 @@ export const ru: Dictionary = {
   'weather.feelsLike': 'Ощущается как {v}',
   'weather.highLow': 'Макс {hi}  Мин {lo}',
   'weather.humidity': 'Влажность',
+  'weather.precipChance': 'Вероятность осадков',
+  'weather.min': 'Минимум',
+  'weather.max': 'Максимум',
   'weather.wind': 'Ветер',
   'weather.pressure': 'Давление',
   'weather.uv': 'УФ-индекс',
@@ -59,6 +63,8 @@ export const ru: Dictionary = {
   'cond.thunderHail': 'Гроза с градом',
 
   'common.retry': 'Повторить',
+
+  'common.newTab': 'откроется в новой вкладке',
   'common.error': 'Что-то пошло не так',
   'common.loadMore': 'Показать ещё',
 
@@ -73,13 +79,13 @@ export const ru: Dictionary = {
   'todos.empty': 'Пока пусто',
   'todos.dbDown': 'База данных недоступна. Запустите её командой make db и повторите.',
   'todos.delete': 'Удалить',
-  'todos.toggle': 'Отметить выполненной',
 
   'anime.title': 'Аниме',
   'anime.subtitle': 'Популярное сейчас, данные AniList',
   'anime.search': 'Найти аниме…',
   'anime.episodes': '{n} эп.',
   'anime.noResults': 'Аниме не найдено',
+  'anime.score': 'Оценка',
 
   'notFound.title': 'Эта страница уплыла',
   'notFound.back': 'Вернуться к погоде',

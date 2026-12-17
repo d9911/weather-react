@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest';
+
 import { describeWeather } from './conditions';
 
 test('day and night icons differ for clear sky', () => {

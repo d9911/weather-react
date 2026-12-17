@@ -1,0 +1,99 @@
+@use '@/shared/ui/styles/mixins' as *;
+
+.header {
+  @include glass(blur(24px) saturate(180%), $shadow: false);
+
+  position: sticky;
+  top: 0.75rem;
+  z-index: 50;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  width: min(100% - 1.5rem, var(--content-width));
+  margin: 0.75rem auto 0;
+  padding: 0.55rem 0.6rem 0.55rem 1rem;
+  border-radius: var(--radius-xl);
+  background: var(--nav-bg);
+  box-shadow:
+    var(--glass-specular),
+    0 10px 30px rgb(0 0 0 / 0.2);
+
+  @include below(md) {
+    gap: 0.6rem;
+    padding: 0.6rem;
+  }
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+
+  img {
+    filter: drop-shadow(0 4px 10px rgb(0 0 0 / 0.3));
+  }
+
+  span {
+    @include below(md) {
+      display: none;
+    }
+  }
+}
+
+.nav {
+  display: flex;
+  gap: 0.25rem;
+  margin-right: auto;
+
+  @include below(md) {
+    order: 3;
+    justify-content: space-between;
+    width: 100%;
+    margin: 0;
+  }
+}
+
+.link {
+  padding: 0.55rem 1rem;
+  border-radius: var(--radius-pill);
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease;
+
+  &:hover {
+    color: var(--text-primary);
+  }
+
+  @include below(md) {
+    flex: 1;
+    padding: 0.5rem;
+    text-align: center;
+  }
+}
+
+.active {
+  background: var(--glass-bg-strong);
+  color: var(--text-primary);
+  box-shadow: var(--glass-specular);
+}
+
+.prefs {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  @include below(md) {
+    margin-left: auto;
+  }
+}

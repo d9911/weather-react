@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest';
+
 import { normalizeForecast, OpenMeteoResponse } from './weather.service.js';
 
 const hours = Array.from({ length: 48 }, (_, i) => `2026-12-17T${String(i % 24).padStart(2, '0')}:00`);
@@ -6,9 +7,17 @@ const hours = Array.from({ length: 48 }, (_, i) => `2026-12-17T${String(i % 24).
 const raw = OpenMeteoResponse.parse({
   timezone: 'Europe/Moscow',
   current: {
-    time: '2026-12-17T10:45', temperature_2m: -3, apparent_temperature: -7, relative_humidity_2m: 80,
-    wind_speed_10m: 12, wind_direction_10m: 200, pressure_msl: 1012, cloud_cover: 90, precipitation: 0,
-    weather_code: 71, is_day: 1,
+    time: '2026-12-17T10:45',
+    temperature_2m: -3,
+    apparent_temperature: -7,
+    relative_humidity_2m: 80,
+    wind_speed_10m: 12,
+    wind_direction_10m: 200,
+    pressure_msl: 1012,
+    cloud_cover: 90,
+    precipitation: 0,
+    weather_code: 71,
+    is_day: 1,
   },
   hourly: {
     time: hours,
@@ -18,8 +27,14 @@ const raw = OpenMeteoResponse.parse({
     is_day: hours.map(() => 1),
   },
   daily: {
-    time: ['2026-12-17'], weather_code: [71], temperature_2m_max: [-1], temperature_2m_min: [-8],
-    sunrise: ['2026-12-17T08:55'], sunset: ['2026-12-17T15:58'], precipitation_probability_max: [60], uv_index_max: [0.4],
+    time: ['2026-12-17'],
+    weather_code: [71],
+    temperature_2m_max: [-1],
+    temperature_2m_min: [-8],
+    sunrise: ['2026-12-17T08:55'],
+    sunset: ['2026-12-17T15:58'],
+    precipitation_probability_max: [60],
+    uv_index_max: [0.4],
   },
 });
 

@@ -1,5 +1,6 @@
-import type { ErrorRequestHandler } from 'express';
 import { ZodError } from 'zod';
+
+import type { ErrorRequestHandler } from 'express';
 
 export class HttpError extends Error {
   constructor(

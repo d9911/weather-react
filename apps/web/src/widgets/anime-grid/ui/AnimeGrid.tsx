@@ -1,7 +1,8 @@
 import { AnimeCard, useAnimeList } from '@/entities/anime';
 import { useT } from '@/shared/i18n';
 import { Button, ErrorState, Skeleton } from '@/shared/ui';
-import s from './AnimeGrid.module.css';
+
+import s from './AnimeGrid.module.scss';
 
 const SKELETON_COUNT = 12;
 
@@ -18,7 +19,7 @@ export function AnimeGrid({ query }: { query: string }) {
         {isPending &&
           Array.from({ length: SKELETON_COUNT }, (_, i) => (
             <li key={i}>
-              <Skeleton style={{ aspectRatio: '3 / 5', borderRadius: 'var(--radius-lg)' }} />
+              <Skeleton className={s.cover} />
             </li>
           ))}
         {items.map((anime) => (

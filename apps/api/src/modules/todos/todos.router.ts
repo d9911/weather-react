@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { z } from 'zod';
+
 import { db } from '../../db/pool.js';
 import { HttpError } from '../../lib/errors.js';
 
@@ -22,10 +23,11 @@ export const todosRouter = Router()
   .patch('/:id', async (req, res) => {
     const { id } = Id.parse(req.params);
     const { title, done } = Update.parse(req.body);
-    const { rows } = await db().query(
-      `UPDATE todos SET title = COALESCE($2, title), done = COALESCE($3, done) WHERE id = $1 RETURNING ${COLUMNS}`,
-      [id, title ?? null, done ?? null],
-    );
+    const { rows } = await db().query(`UPDATE todos SET title = COALESCE($2, title), done = COALESCE($3, done) WHERE id = $1 RETURNING ${COLUMNS}`, [
+      id,
+      title ?? null,
+      done ?? null,
+    ]);
     if (!rows[0]) throw new HttpError(404, 'Todo not found');
     res.json(rows[0]);
   })

@@ -1,5 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
+
 import { http } from '@/shared/api';
+
 import type { Forecast } from '../model/types';
 
 /** Matches the API cache: no point asking more often. */

@@ -1,6 +1,7 @@
 import { recentCitiesStore, selectCity, selectedCityStore } from '@/entities/city';
 import { useT } from '@/shared/i18n';
-import s from './RecentCities.module.css';
+
+import s from './RecentCities.module.scss';
 
 export function RecentCities() {
   const t = useT();
@@ -11,13 +12,7 @@ export function RecentCities() {
   return (
     <nav aria-label={t('search.recent')} className={s.list}>
       {recent.map((city) => (
-        <button
-          key={city.id}
-          type="button"
-          className={s.chip}
-          aria-pressed={city.id === selected.id}
-          onClick={() => selectCity(city)}
-        >
+        <button key={city.id} type='button' className={s.chip} aria-pressed={city.id === selected.id} onClick={() => selectCity(city)}>
           {city.name}
         </button>
       ))}

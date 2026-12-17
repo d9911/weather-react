@@ -1,13 +1,16 @@
 import { lazy, Suspense } from 'react';
-import type { City } from '@/entities/city';
+
 import { describeWeather, formatClock, formatLongDate, WeatherIcon, type Forecast, type SkyKind } from '@/entities/weather';
 import { featureEnabled } from '@/shared/config';
 import { useLocale, useT } from '@/shared/i18n';
 import { toTemperature, unitsStore } from '@/shared/lib';
-import { GlassCard } from '@/shared/ui';
-import s from './WeatherHero.module.css';
+import { ErrorBoundary, GlassCard } from '@/shared/ui';
 
-// three.js is ~150 kB gzipped: load it after the first paint, never block the numbers on it.
+import s from './WeatherHero.module.scss';
+
+import type { City } from '@/entities/city';
+
+// three.js is ~250 kB gzipped: it loads after the numbers are on screen.
 const SkyScene = lazy(() => import('./SkyScene'));
 
 const webglAvailable = (() => {
@@ -20,7 +23,6 @@ const webglAvailable = (() => {
 
 const SKIES: readonly SkyKind[] = ['clear', 'partly', 'cloudy', 'fog', 'rain', 'snow', 'storm'];
 
-/** Dev-only override, e.g. /?sky=snow&night, to check every scene without waiting for the weather. */
 function skyPreview(): { sky: SkyKind; isDay: boolean } | null {
   if (!featureEnabled('skyPreview')) return null;
   const params = new URLSearchParams(location.search);
@@ -38,23 +40,25 @@ export function WeatherHero({ city, forecast }: { city: City; forecast: Forecast
   const deg = (c: number) => `${toTemperature(c, units)}°`;
   const fallbackIcon = (
     <div className={s.iconFallback}>
-      <WeatherIcon code={current.code} isDay={current.isDay} size={160} />
+      <WeatherIcon code={current.code} isDay={current.isDay} size={160} decorative />
     </div>
   );
 
   return (
     <GlassCard tilt className={s.hero}>
       <div className={s.info}>
-        <p className={s.place}>
-          <strong>{city.name}</strong>
-          {[city.region, city.country].filter(Boolean).join(', ')}
-        </p>
+        <h1 className={s.place}>
+          <strong>{city.name}</strong> <span>{[city.region, city.country].filter(Boolean).join(', ')}</span>
+        </h1>
         <p className={s.date}>
           {formatLongDate(current.time, locale)} · {t('weather.localTime', { v: formatClock(current.time, locale) })}
         </p>
-        <p className={s.temp} aria-label={deg(current.temperature)}>
-          {toTemperature(current.temperature, units)}
-          <span>°{units === 'metric' ? 'C' : 'F'}</span>
+        <p className={s.temp}>
+          <span aria-hidden>
+            {toTemperature(current.temperature, units)}
+            <span>°{units === 'metric' ? 'C' : 'F'}</span>
+          </span>
+          <span className='visually-hidden'>{deg(current.temperature)}</span>
         </p>
         <p className={s.condition}>{t(weather.label)}</p>
         <p className={s.sub}>
@@ -64,9 +68,11 @@ export function WeatherHero({ city, forecast }: { city: City; forecast: Forecast
       </div>
       <div className={s.scene}>
         {featureEnabled('scene3d') && webglAvailable ? (
-          <Suspense fallback={fallbackIcon}>
-            <SkyScene {...(skyPreview() ?? { sky: weather.sky, isDay: current.isDay })} />
-          </Suspense>
+          <ErrorBoundary fallback={fallbackIcon}>
+            <Suspense fallback={fallbackIcon}>
+              <SkyScene {...(skyPreview() ?? { sky: weather.sky, isDay: current.isDay })} />
+            </Suspense>
+          </ErrorBoundary>
         ) : (
           fallbackIcon
         )}

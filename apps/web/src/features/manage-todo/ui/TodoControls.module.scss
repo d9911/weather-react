@@ -1,0 +1,45 @@
+@use '@/shared/ui/styles/mixins' as *;
+
+.check {
+  @include press;
+
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border: 1.5px solid var(--glass-border-hover);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--accent-ink);
+  cursor: pointer;
+
+  &[aria-checked='true'] {
+    border-color: transparent;
+    background: var(--accent);
+  }
+}
+
+.delete {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-muted);
+  opacity: 0.6;
+  cursor: pointer;
+  transition:
+    opacity 0.2s ease,
+    color 0.2s ease,
+    background 0.2s ease;
+
+  &:hover,
+  &:focus-visible {
+    background: rgb(255 255 255 / 0.08);
+    color: var(--text-primary);
+    opacity: 1;
+  }
+}

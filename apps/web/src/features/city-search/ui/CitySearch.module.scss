@@ -1,0 +1,44 @@
+@use '@/shared/ui/styles/mixins' as *;
+
+.root {
+  position: relative;
+  flex: 1 1 18rem;
+  max-width: 32rem;
+}
+
+.list {
+  @include glass(blur(28px) saturate(200%), $shadow: false);
+
+  position: absolute;
+  inset: calc(100% + 0.5rem) 0 auto;
+  z-index: 20;
+  margin: 0;
+  padding: 0.4rem;
+  list-style: none;
+  border-radius: var(--radius-lg);
+  background: var(--menu-bg);
+  box-shadow:
+    var(--glass-specular),
+    0 20px 60px rgb(0 0 0 / 0.4);
+}
+
+.option {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+
+  &[aria-selected='true'] {
+    background: rgb(255 255 255 / 0.1);
+  }
+
+  small {
+    color: var(--text-secondary);
+  }
+}
+
+.empty {
+  padding: 0.65rem 0.9rem;
+  color: var(--text-secondary);
+}

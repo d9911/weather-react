@@ -1,8 +1,0 @@
-.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); margin: 0; padding: 0; list-style: none; }
-.tile { display: grid; align-content: space-between; gap: 0.6rem; height: 100%; min-height: 7.5rem; }
-.label { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-secondary); }
-.value { display: inline-flex; align-items: baseline; flex-wrap: wrap; gap: 0.3rem; white-space: nowrap; font-family: var(--font-display); font-size: clamp(1.15rem, 1.7vw, 1.5rem); font-weight: 600; letter-spacing: -0.02em; }
-.arrow { color: var(--text-secondary); transition: rotate 0.6s var(--ease-spring); }
-.note { font-size: 0.85rem; color: var(--text-secondary); }
-.unit { font-family: var(--font-body); font-size: 0.85rem; font-weight: 600; letter-spacing: 0; color: var(--text-secondary); }
-.arrow { align-self: center; }

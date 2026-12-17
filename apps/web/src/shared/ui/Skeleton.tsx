@@ -1,6 +1,9 @@
-import type { CSSProperties } from 'react';
-import s from './ui.module.css';
+import s from './Skeleton.module.scss';
 
-export function Skeleton({ height = '1rem', style }: { height?: CSSProperties['height']; style?: CSSProperties }) {
-  return <div className={s.skeleton} style={{ height, ...style }} aria-hidden />;
+import type { CSSProperties } from 'react';
+
+type Props = { height?: CSSProperties['height']; className?: string; style?: CSSProperties };
+
+export function Skeleton({ height, className, style }: Props) {
+  return <div className={[s.skeleton, className].filter(Boolean).join(' ')} style={{ height, ...style }} aria-hidden />;
 }

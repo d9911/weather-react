@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest';
+
 import { formatClock, formatWeekday, uvLevel } from './format';
 
 test('prints the wall-clock time from the API as is', () => {

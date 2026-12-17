@@ -1,0 +1,49 @@
+@use 'styles/mixins' as *;
+
+.button {
+  @include press;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border-radius: var(--radius-pill);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+}
+
+.primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: none;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.25);
+
+  &:hover:not(:disabled) {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+  }
+}
+
+.glass {
+  @include glass(blur(12px), $shadow: false);
+
+  color: var(--text-primary);
+
+  &:hover:not(:disabled) {
+    background: var(--glass-bg-hover);
+    border-color: var(--glass-border-hover);
+  }
+}
+
+.iconOnly {
+  width: 2.75rem;
+  padding: 0;
+}

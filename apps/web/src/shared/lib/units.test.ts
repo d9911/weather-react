@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest';
+
 import { toSpeed, toTemperature } from './units';
 
 test('temperature conversion rounds to whole degrees', () => {

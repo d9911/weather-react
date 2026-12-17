@@ -1,14 +1,15 @@
 import { useId, useState, type KeyboardEvent } from 'react';
+
 import { MIN_QUERY_LENGTH, selectCity, useCitySearch, type City } from '@/entities/city';
 import { useLocale, useT } from '@/shared/i18n';
 import { useDebouncedValue } from '@/shared/lib';
-import { Icon } from '@/shared/ui';
-import s from './CitySearch.module.css';
+import { SearchInput } from '@/shared/ui';
+
+import s from './CitySearch.module.scss';
 
 /** Pause after typing before asking the API, ms. */
 const SEARCH_DEBOUNCE_MS = 250;
 
-/** Accessible combobox (WAI-ARIA 1.2 pattern) over Open-Meteo geocoding. */
 export function CitySearch() {
   const t = useT();
   const locale = useLocale();
@@ -43,14 +44,12 @@ export function CitySearch() {
 
   return (
     <div className={s.root}>
-      <Icon name="search" className={s.icon} />
-      <input
-        className={s.input}
-        role="combobox"
+      <SearchInput
+        role='combobox'
         aria-label={t('search.label')}
         aria-expanded={showList}
         aria-controls={listId}
-        aria-autocomplete="list"
+        aria-autocomplete='list'
         aria-activedescendant={showList && cities[active] ? `${listId}-${active}` : undefined}
         aria-busy={isFetching}
         placeholder={t('search.placeholder')}
@@ -63,17 +62,15 @@ export function CitySearch() {
         onFocus={() => setOpen(true)}
         onBlur={() => setOpen(false)}
         onKeyDown={onKeyDown}
-        autoComplete="off"
-        spellCheck={false}
       />
       {showList && (
-        <ul id={listId} role="listbox" className={s.list}>
+        <ul id={listId} role='listbox' className={s.list}>
           {cities.length === 0 && !isFetching && <li className={s.empty}>{t('search.empty')}</li>}
           {cities.map((city, i) => (
             <li
               key={city.id}
               id={`${listId}-${i}`}
-              role="option"
+              role='option'
               aria-selected={i === active}
               className={s.option}
               // mousedown fires before the input blur closes the list

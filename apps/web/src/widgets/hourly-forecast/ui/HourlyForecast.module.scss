@@ -1,0 +1,54 @@
+.scroller {
+  margin: 0 -0.5rem;
+  padding: 0 0.5rem 0.25rem;
+  overflow-x: auto;
+  outline-offset: 4px;
+  scrollbar-color: rgb(255 255 255 / 0.2) transparent;
+  scrollbar-width: thin;
+  mask: linear-gradient(90deg, transparent, #000 1rem, #000 calc(100% - 2rem), transparent);
+}
+
+.track {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hour {
+  display: grid;
+  flex: none;
+  justify-items: center;
+  gap: 0.55rem;
+}
+
+.label {
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.temp {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.rain {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  color: var(--rain);
+  font-size: 0.72rem;
+  visibility: hidden;
+
+  &[data-visible='true'] {
+    visibility: visible;
+  }
+}
+
+.curve {
+  display: block;
+  margin-top: 0.5rem;
+  overflow: visible;
+  color: var(--text-primary);
+}

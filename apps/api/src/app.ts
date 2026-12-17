@@ -1,8 +1,10 @@
 import cors from 'cors';
 import express from 'express';
 import helmet from 'helmet';
+
 import { env } from './config.js';
 import { errorHandler } from './lib/errors.js';
+import { requestLog } from './lib/request-log.js';
 import { animeRouter } from './modules/anime/anime.router.js';
 import { geoRouter } from './modules/geo/geo.router.js';
 import { todosRouter } from './modules/todos/todos.router.js';
@@ -13,6 +15,7 @@ export const app = express()
   .use(helmet())
   .use(cors({ origin: env.CORS_ORIGIN.split(',') }))
   .use(express.json({ limit: '10kb' }))
+  .use(requestLog)
   .get('/api/health', (_req, res) => {
     res.json({ status: 'ok' });
   })

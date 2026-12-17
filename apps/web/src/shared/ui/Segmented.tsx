@@ -1,4 +1,4 @@
-import s from './ui.module.css';
+import s from './Segmented.module.scss';
 
 type Props<T extends string> = {
   label: string;
@@ -9,16 +9,9 @@ type Props<T extends string> = {
 
 export function Segmented<T extends string>({ label, value, options, onChange }: Props<T>) {
   return (
-    <div role="radiogroup" aria-label={label} className={s.segmented}>
+    <div role='group' aria-label={label} className={s.group}>
       {options.map((o) => (
-        <button
-          key={o.value}
-          type="button"
-          role="radio"
-          aria-checked={o.value === value}
-          className={s.segment}
-          onClick={() => onChange(o.value)}
-        >
+        <button key={o.value} type='button' aria-pressed={o.value === value} className={s.segment} onClick={() => onChange(o.value)}>
           {o.label}
         </button>
       ))}

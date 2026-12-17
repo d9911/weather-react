@@ -2,9 +2,18 @@ import { formatClock, uvLevel, type Forecast } from '@/entities/weather';
 import { useLocale, useT, type MessageKey } from '@/shared/i18n';
 import { toSpeed, unitsStore } from '@/shared/lib';
 import { GlassCard, Icon, type IconName } from '@/shared/ui';
-import s from './WeatherDetails.module.css';
 
-type Tile = { icon: IconName; label: MessageKey; value: string; unit?: string; note?: string; arrow?: number };
+import s from './WeatherDetails.module.scss';
+
+type Tile = {
+  icon: IconName;
+  label: MessageKey;
+  value: string;
+  unit?: string;
+  note?: string;
+  arrow?: number;
+  compact?: boolean;
+};
 
 export function WeatherDetails({ forecast }: { forecast: Forecast }) {
   const t = useT();
@@ -29,7 +38,13 @@ export function WeatherDetails({ forecast }: { forecast: Forecast }) {
   if (today) {
     tiles.push(
       { icon: 'sun', label: 'weather.uv', value: today.uvIndex.toFixed(1), note: t(uvLevel(today.uvIndex)) },
-      { icon: 'sunrise', label: 'weather.sunrise', value: formatClock(today.sunrise, locale), note: `${t('weather.sunset')} ${formatClock(today.sunset, locale)}` },
+      {
+        icon: 'sunrise',
+        label: 'weather.sunrise',
+        value: formatClock(today.sunrise, locale),
+        compact: true,
+        note: `${t('weather.sunset')} ${formatClock(today.sunset, locale)}`,
+      },
     );
   }
 
@@ -42,10 +57,10 @@ export function WeatherDetails({ forecast }: { forecast: Forecast }) {
               <Icon name={tile.icon} size={16} />
               {t(tile.label)}
             </span>
-            <span className={s.value}>
+            <span className={tile.compact ? `${s.value} ${s.compact}` : s.value}>
               {tile.value}
               {tile.unit && <small className={s.unit}>{tile.unit}</small>}
-              {tile.arrow !== undefined && <Icon name="navigation" size={18} style={{ rotate: `${tile.arrow}deg` }} className={s.arrow} />}
+              {tile.arrow !== undefined && <Icon name='navigation' size={18} style={{ rotate: `${tile.arrow}deg` }} className={s.arrow} />}
             </span>
             {tile.note && <span className={s.note}>{tile.note}</span>}
           </GlassCard>

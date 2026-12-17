@@ -1,10 +1,12 @@
 import { useState } from 'react';
+
+import { TodoRow, useTodos } from '@/entities/todo';
 import { CreateTodoForm } from '@/features/create-todo';
 import { DeleteTodoButton, TodoCheckbox } from '@/features/manage-todo';
-import { TodoRow, useTodos } from '@/entities/todo';
 import { useT } from '@/shared/i18n';
 import { ErrorState, GlassCard, Segmented, Skeleton } from '@/shared/ui';
-import s from './TodoBoard.module.css';
+
+import s from './TodoBoard.module.scss';
 
 const FILTERS = ['all', 'active', 'done'] as const;
 type Filter = (typeof FILTERS)[number];
@@ -21,19 +23,14 @@ export function TodoBoard() {
     <GlassCard className={s.board}>
       <CreateTodoForm />
       <div className={s.toolbar}>
-        <Segmented
-          label={t('todos.title')}
-          value={filter}
-          onChange={setFilter}
-          options={FILTERS.map((f) => ({ value: f, label: t(`todos.${f}`) }))}
-        />
+        <Segmented label={t('todos.title')} value={filter} onChange={setFilter} options={FILTERS.map((f) => ({ value: f, label: t(`todos.${f}`) }))} />
         {todos && <span className={s.counter}>{t('todos.left', { n: left })}</span>}
       </div>
       {isPending && (
         <div className={s.skeletons}>
-          <Skeleton height="2.75rem" />
-          <Skeleton height="2.75rem" />
-          <Skeleton height="2.75rem" />
+          <Skeleton height='2.75rem' />
+          <Skeleton height='2.75rem' />
+          <Skeleton height='2.75rem' />
         </div>
       )}
       {isError && <ErrorState title={t('common.error')} hint={t('todos.dbDown')} retryLabel={t('common.retry')} onRetry={() => refetch()} />}

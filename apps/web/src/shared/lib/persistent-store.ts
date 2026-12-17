@@ -1,6 +1,5 @@
 import { useSyncExternalStore } from 'react';
 
-/** A tiny global store synced to localStorage. Enough for UI preferences, no library needed. */
 export function createPersistentStore<T>(key: string, initial: T, isValid: (v: unknown) => v is T) {
   let value = initial;
   try {

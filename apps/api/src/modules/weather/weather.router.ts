@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { z } from 'zod';
+
 import { getForecast } from './weather.service.js';
 
 const Query = z.object({

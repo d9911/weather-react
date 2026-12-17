@@ -1,0 +1,62 @@
+@use '@/shared/ui/styles/mixins' as *;
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tile {
+  display: grid;
+  align-content: space-between;
+  gap: 0.6rem;
+  height: 100%;
+  min-height: 7.5rem;
+}
+
+.label {
+  @include eyebrow;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  letter-spacing: 0.06em;
+}
+
+.value {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+
+  &.compact {
+    font-size: 1.2rem;
+  }
+}
+
+.unit {
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.arrow {
+  align-self: center;
+  color: var(--text-secondary);
+  transition: rotate 0.6s var(--ease-spring);
+}
+
+.note {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}

@@ -1,16 +1,16 @@
 import pg from 'pg';
+
 import { env } from '../config.js';
 import { HttpError } from '../lib/errors.js';
 
 const pool = env.DATABASE_URL ? new pg.Pool({ connectionString: env.DATABASE_URL }) : null;
 
-/** Weather and anime work without a database; only todos need it. */
 export function db() {
   if (!pool) throw new HttpError(503, 'Database is not configured (DATABASE_URL)');
   return pool;
 }
 
-// ponytail: one idempotent schema, add a migration tool once the schema starts changing
+// One idempotent schema. Add a migration tool once the schema starts changing.
 const SCHEMA = `
   CREATE TABLE IF NOT EXISTS todos (
     id         SERIAL PRIMARY KEY,
@@ -27,3 +27,7 @@ export async function migrate() {
   }
   await pool.query(SCHEMA);
 }
+
+export const closeDb = async () => {
+  await pool?.end();
+};

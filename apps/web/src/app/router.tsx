@@ -1,9 +1,11 @@
 import { createBrowserRouter, type RouteObject } from 'react-router';
+
 import { AnimePage } from '@/pages/anime';
 import { NotFoundPage } from '@/pages/not-found';
 import { TodosPage } from '@/pages/todos';
 import { WeatherPage } from '@/pages/weather';
 import { featureEnabled } from '@/shared/config';
+
 import { RootLayout } from './layouts/RootLayout';
 
 const routes: RouteObject[] = [

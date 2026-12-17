@@ -1,6 +1,0 @@
-.board { display: grid; gap: 1.1rem; }
-.toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
-.counter { font-size: 0.85rem; color: var(--text-secondary); }
-.list { margin: 0 -0.5rem; padding: 0; list-style: none; }
-.skeletons { display: grid; gap: 0.5rem; }
-.empty { margin: 0; padding: 2rem 0; text-align: center; color: var(--text-muted); }

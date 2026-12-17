@@ -1,11 +1,11 @@
 import type { SVGProps } from 'react';
 
-// Line icons, 24×24 grid, stroked with currentColor so they inherit text color.
 const CLOUD_HIGH = 'M7 15h10.5a3.5 3.5 0 0 0 .4-6.98A5.5 5.5 0 0 0 7.3 7.1 4 4 0 0 0 7 15z';
 const CLOUD_LOW = 'M9 20h8.5a3 3 0 0 0 .3-5.98 4.5 4.5 0 0 0-8.6-1A3.5 3.5 0 0 0 9 20z';
 
 const PATHS = {
   sun: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41',
+  download: 'M12 3v12M7 10l5 5 5-5M5 21h14',
   moon: 'M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z',
   cloud: 'M7 18h10.5a3.5 3.5 0 0 0 .4-6.98A5.5 5.5 0 0 0 7.3 10.1 4 4 0 0 0 7 18z',
   cloudSun: `M8 2.5V4M3.2 4.7l1 1M2 9.5h1.5M12.8 4.7l-1 1M5.6 11.4A3.5 3.5 0 1 1 11.6 8 ${CLOUD_LOW}`,
@@ -29,25 +29,26 @@ const PATHS = {
   arrowUpRight: 'M7 17L17 7M8 7h9v9',
   star: 'M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z',
   navigation: 'M12 3l6 17-6-4-6 4z',
-  github: 'M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21',
+  github:
+    'M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21',
 } as const;
 
 export type IconName = keyof typeof PATHS;
 
-type Props = SVGProps<SVGSVGElement> & { name: IconName; size?: number };
+type Props = SVGProps<SVGSVGElement> & { name: IconName; size?: number; label?: string };
 
-export function Icon({ name, size = 20, ...rest }: Props) {
+export function Icon({ name, size = 20, label, ...rest }: Props) {
   return (
     <svg
       width={size}
       height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
+      viewBox='0 0 24 24'
+      fill='none'
+      stroke='currentColor'
       strokeWidth={1.75}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden
+      strokeLinecap='round'
+      strokeLinejoin='round'
+      {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true })}
       {...rest}
     >
       <path d={PATHS[name]} />

@@ -8,6 +8,7 @@ export const ko: Dictionary = {
   'pref.language': '언어',
   'pref.units': '단위',
   'pref.theme': '테마 전환',
+  'pref.install': '앱 설치',
 
   'search.label': '도시 검색',
   'search.placeholder': '도시 검색…',
@@ -20,6 +21,9 @@ export const ko: Dictionary = {
   'weather.feelsLike': '체감 {v}',
   'weather.highLow': '최고 {hi}  최저 {lo}',
   'weather.humidity': '습도',
+  'weather.precipChance': '강수 확률',
+  'weather.min': '최저',
+  'weather.max': '최고',
   'weather.wind': '바람',
   'weather.pressure': '기압',
   'weather.uv': '자외선 지수',
@@ -59,6 +63,8 @@ export const ko: Dictionary = {
   'cond.thunderHail': '우박을 동반한 뇌우',
 
   'common.retry': '다시 시도',
+
+  'common.newTab': '새 탭에서 열림',
   'common.error': '문제가 발생했습니다',
   'common.loadMore': '더 보기',
 
@@ -73,13 +79,13 @@ export const ko: Dictionary = {
   'todos.empty': '아직 아무것도 없습니다',
   'todos.dbDown': '데이터베이스에 연결할 수 없습니다. make db로 실행한 뒤 다시 시도하세요.',
   'todos.delete': '삭제',
-  'todos.toggle': '완료로 표시',
 
   'anime.title': '애니메이션',
   'anime.subtitle': 'AniList 인기 작품',
   'anime.search': '애니메이션 검색…',
   'anime.episodes': '{n}화',
   'anime.noResults': '애니메이션을 찾을 수 없습니다',
+  'anime.score': '평점',
 
   'notFound.title': '이 페이지는 바람에 날아갔어요',
   'notFound.back': '날씨로 돌아가기',

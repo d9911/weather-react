@@ -1,0 +1,43 @@
+@use '@/shared/ui/styles/mixins' as *;
+
+.page {
+  display: grid;
+  gap: var(--gap);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  grid-template-areas:
+    'hero details'
+    'hourly hourly'
+    'daily daily';
+  gap: var(--gap);
+
+  @include above(xl) {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      'hero hero details'
+      'hourly hourly hourly'
+      'daily daily daily';
+  }
+
+  @include below(lg) {
+    grid-template-columns: 1fr;
+    grid-template-areas: 'hero' 'details' 'hourly' 'daily';
+  }
+}
+
+@each $area in (hero, details, hourly, daily) {
+  .#{$area} {
+    grid-area: $area;
+    min-width: 0;
+  }
+}

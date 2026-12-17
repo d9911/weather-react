@@ -1,7 +1,6 @@
 import type { MessageKey } from '@/shared/i18n';
 import type { IconName, Mood } from '@/shared/ui';
 
-/** What the 3D sky draws. */
 export type SkyKind = 'clear' | 'partly' | 'cloudy' | 'fog' | 'rain' | 'snow' | 'storm';
 
 type Condition = { label: MessageKey; sky: SkyKind; icon: { day: IconName; night: IconName } };
@@ -51,7 +50,6 @@ export function describeWeather(code: number, isDay = true) {
   return { label: cond.label, sky: cond.sky, icon: isDay ? cond.icon.day : cond.icon.night };
 }
 
-/** Background colors behind the glass for each sky. */
 const MOODS = {
   clear: { day: ['#f59e0b', '#fb7185', '#38bdf8'], night: ['#4338ca', '#1e3a8a', '#9333ea'] },
   partly: { day: ['#38bdf8', '#f59e0b', '#818cf8'], night: ['#3730a3', '#0f766e', '#6d28d9'] },

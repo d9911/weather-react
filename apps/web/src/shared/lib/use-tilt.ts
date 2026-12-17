@@ -3,7 +3,6 @@ import { useRef, type PointerEvent } from 'react';
 /** Max tilt angle, degrees. */
 const MAX_TILT_DEG = 6;
 
-/** 3D tilt that follows the pointer. Writes straight to style: no re-renders on mouse move. */
 export function useTilt<T extends HTMLElement>() {
   const ref = useRef<T>(null);
   const reduced = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;

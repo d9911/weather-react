@@ -1,4 +1,5 @@
 import { expect, test, vi } from 'vitest';
+
 import { createCache } from './cache.js';
 
 test('returns cached value until TTL expires', async () => {

@@ -1,6 +1,9 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
+
 import { http } from '@/shared/api';
+
 import type { Locale } from '@/shared/i18n';
+
 import type { City } from '../model/types';
 
 /** The API needs at least this many characters. */

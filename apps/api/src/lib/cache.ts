@@ -1,4 +1,4 @@
-// ponytail: in-process TTL cache, swap for Redis when the API runs as several replicas
+// In-process TTL cache. Move to Redis once the API runs as several replicas.
 export function createCache<T>(ttlMs: number, maxEntries = 500) {
   const store = new Map<string, { value: T; expires: number }>();
 

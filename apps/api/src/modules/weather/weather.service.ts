@@ -1,4 +1,5 @@
 import { z } from 'zod';
+
 import { CACHE_TTL } from '../../config.js';
 import { createCache } from '../../lib/cache.js';
 import { fetchJson } from '../../lib/fetch-json.js';
@@ -50,7 +51,10 @@ export type Forecast = ReturnType<typeof normalizeForecast>;
 export function normalizeForecast(raw: z.infer<typeof OpenMeteoResponse>) {
   const { current: c, hourly: h, daily: d } = raw;
   // Hourly times are local "YYYY-MM-DDTHH:00", current is "YYYY-MM-DDTHH:MM": compare by hour prefix.
-  const start = Math.max(0, h.time.findIndex((t) => t.slice(0, 13) === c.time.slice(0, 13)));
+  const start = Math.max(
+    0,
+    h.time.findIndex((t) => t.slice(0, 13) === c.time.slice(0, 13)),
+  );
 
   return {
     timezone: raw.timezone,
@@ -102,8 +106,7 @@ export function getForecast(lat: number, lon: number) {
       current:
         'temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,wind_direction_10m,pressure_msl,cloud_cover,precipitation,weather_code,is_day',
       hourly: 'temperature_2m,weather_code,precipitation_probability,is_day',
-      daily:
-        'weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,precipitation_probability_max,uv_index_max',
+      daily: 'weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,precipitation_probability_max,uv_index_max',
     }).toString();
     return normalizeForecast(OpenMeteoResponse.parse(await fetchJson(url)));
   });

@@ -1,7 +1,7 @@
 import { useEffect, useSyncExternalStore } from 'react';
-import s from './ui.module.css';
 
-/** Three colors behind the glass. Pages set them; the glass itself stays neutral white. */
+import s from './Backdrop.module.scss';
+
 export type Mood = readonly [string, string, string];
 
 const DEFAULT_MOOD: Mood = ['#0ea5e9', '#6366f1', '#06b6d4'];
@@ -13,7 +13,6 @@ const subscribe = (l: () => void) => {
   return () => listeners.delete(l);
 };
 
-/** Sets the background mood while the calling component is mounted. */
 export function useBackdropMood(next: Mood | undefined) {
   const key = next?.join();
   useEffect(() => {

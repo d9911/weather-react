@@ -1,4 +1,5 @@
 import { UPSTREAM_TIMEOUT_MS } from '../config.js';
+
 import { HttpError } from './errors.js';
 
 export async function fetchJson(url: string | URL, init: RequestInit = {}): Promise<unknown> {

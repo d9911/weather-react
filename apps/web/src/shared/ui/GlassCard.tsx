@@ -1,10 +1,11 @@
-import type { HTMLAttributes, ReactNode } from 'react';
 import { useTilt } from '@/shared/lib';
-import s from './ui.module.css';
+
+import s from './GlassCard.module.scss';
+
+import type { HTMLAttributes, ReactNode } from 'react';
 
 type Props = HTMLAttributes<HTMLElement> & {
   heading?: ReactNode;
-  /** 3D tilt that follows the pointer. Use on one or two hero cards, not on grids. */
   tilt?: boolean;
 };
 

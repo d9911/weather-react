@@ -1,10 +1,13 @@
 import { NavLink } from 'react-router';
+
+import { InstallButton } from '@/features/install-app';
 import { LanguageSelect } from '@/features/switch-language';
 import { ThemeToggle } from '@/features/toggle-theme';
 import { UnitsToggle } from '@/features/toggle-units';
 import { featureEnabled, type Feature } from '@/shared/config';
 import { useT, type MessageKey } from '@/shared/i18n';
-import s from './AppHeader.module.css';
+
+import s from './AppHeader.module.scss';
 
 const LINKS: { to: string; label: MessageKey; feature?: Feature }[] = [
   { to: '/', label: 'nav.weather' },
@@ -16,8 +19,8 @@ export function AppHeader() {
   const t = useT();
   return (
     <header className={s.header}>
-      <NavLink to="/" className={s.brand} aria-label="Glasscast">
-        <img src="/favicon.svg" alt="" width={32} height={32} />
+      <NavLink to='/' className={s.brand} aria-label='Glasscast'>
+        <img src='/favicon.svg' alt='' width={32} height={32} />
         <span>Glasscast</span>
       </NavLink>
       <nav aria-label={t('nav.main')} className={s.nav}>
@@ -31,6 +34,7 @@ export function AppHeader() {
         <LanguageSelect />
         <UnitsToggle />
         <ThemeToggle />
+        <InstallButton />
       </div>
     </header>
   );

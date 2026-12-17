@@ -1,14 +1,15 @@
+import { selectedCityStore } from '@/entities/city';
+import { describeWeather, useForecast, weatherMood } from '@/entities/weather';
 import { CitySearch, RecentCities } from '@/features/city-search';
 import { LocateMeButton } from '@/features/locate-me';
+import { useT } from '@/shared/i18n';
+import { ErrorState, Skeleton, useBackdropMood } from '@/shared/ui';
 import { DailyForecast } from '@/widgets/daily-forecast';
 import { HourlyForecast } from '@/widgets/hourly-forecast';
 import { WeatherDetails } from '@/widgets/weather-details';
 import { WeatherHero } from '@/widgets/weather-hero';
-import { selectedCityStore } from '@/entities/city';
-import { describeWeather, useForecast, weatherMood } from '@/entities/weather';
-import { useT } from '@/shared/i18n';
-import { ErrorState, Skeleton, useBackdropMood } from '@/shared/ui';
-import s from './WeatherPage.module.css';
+
+import s from './WeatherPage.module.scss';
 
 export function WeatherPage() {
   const t = useT();
@@ -18,6 +19,7 @@ export function WeatherPage() {
 
   return (
     <div className={s.page}>
+      <title>{`${city.name} · Glasscast`}</title>
       <div className={s.toolbar}>
         <CitySearch />
         <LocateMeButton />
@@ -44,9 +46,9 @@ export function WeatherPage() {
       ) : (
         !isError && (
           <div className={s.grid} aria-busy>
-            <Skeleton height="22rem" style={{ gridArea: 'hero' }} />
-            <Skeleton height="22rem" style={{ gridArea: 'details' }} />
-            <Skeleton height="12rem" style={{ gridArea: 'hourly' }} />
+            <Skeleton height='22rem' style={{ gridArea: 'hero' }} />
+            <Skeleton height='22rem' style={{ gridArea: 'details' }} />
+            <Skeleton height='12rem' style={{ gridArea: 'hourly' }} />
           </div>
         )
       )}

@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest';
+
 import { translate } from './i18n';
 
 test('interpolates variables', () => {
