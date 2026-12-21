@@ -5,7 +5,7 @@ COMPOSE := docker compose -f deploy/compose.yaml
 APPS    := apps/api apps/web
 
 .DEFAULT_GOAL := help
-.PHONY: help install dev db db-stop api web up down logs build check lint typecheck test format deploy-vercel clean
+.PHONY: help install dev db db-stop api web up down logs build check lint typecheck test format deploy-vercel clean clean-docker purge
 
 help: ## Show this list
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  \033[36m%-14s\033[0m %s\n", $$1, $$2}'
@@ -58,5 +58,10 @@ format: ## Prettier and ESLint autofix in every app
 deploy-vercel: ## Deploy the web app to Vercel (set VITE_API_URL to a public API first)
 	cd apps/web && npx vercel deploy --prod
 
-clean: ## Remove node_modules and build output
-	rm -rf $(addsuffix /node_modules,$(APPS)) $(addsuffix /dist,$(APPS))
+clean: ## Remove node_modules, build output and coverage
+	rm -rf $(foreach app,$(APPS),$(app)/node_modules $(app)/dist $(app)/coverage)
+
+clean-docker: ## Remove the stack's containers, database volume and built images
+	$(COMPOSE) down --volumes --rmi local --remove-orphans
+
+purge: clean clean-docker ## Both of the above: back to a fresh clone

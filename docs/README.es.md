@@ -77,6 +77,7 @@ make down
 | `make format` | Corrección automática con Prettier y ESLint |
 | `make build` | Compilaciones de producción |
 | `make deploy-vercel` | Publica la web en Vercel |
+| `make purge` | Borra node_modules, compilaciones, contenedores e imágenes de Docker y el volumen de la base de datos |
 
 `make` sin argumentos muestra la lista completa.
 

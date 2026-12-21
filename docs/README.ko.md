@@ -77,6 +77,7 @@ make down
 | `make format` | Prettier와 ESLint 자동 수정 |
 | `make build` | 프로덕션 빌드 |
 | `make deploy-vercel` | 웹 앱을 Vercel에 배포 |
+| `make purge` | node_modules, 빌드, Docker 컨테이너·이미지, 데이터베이스 볼륨 삭제 |
 
 인자 없이 `make`를 실행하면 전체 목록이 나옵니다.
 

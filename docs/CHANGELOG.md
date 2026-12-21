@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.1
+
+- `make clean-docker` and `make purge`: remove containers, images and the database volume along with node_modules and builds.
+
 ## 2.0.0
 
 - Rewrote the project: `apps/api` (Express 5, TypeScript, zod, PostgreSQL) and `apps/web` (React 19, Vite, Feature-Sliced Design).

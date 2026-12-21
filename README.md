@@ -77,6 +77,7 @@ make down
 | `make format` | Prettier and ESLint autofix |
 | `make build` | Production builds |
 | `make deploy-vercel` | Publish the web app to Vercel |
+| `make purge` | Remove node_modules, builds, Docker containers, images and the database volume |
 
 Run `make` for the full list.
 
